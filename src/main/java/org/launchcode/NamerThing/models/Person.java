@@ -1,8 +1,6 @@
 package org.launchcode.NamerThing.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Person {
@@ -13,6 +11,9 @@ public class Person {
 
     private String name;
     private int age;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    private Team team;
 
     Person(){}
 
@@ -27,6 +28,14 @@ public class Person {
 
     public String getName() {
         return name;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
+
+    public void setTeam(Team team) {
+        this.team = team;
     }
 
     public String toString(){

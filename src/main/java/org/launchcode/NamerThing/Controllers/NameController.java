@@ -1,12 +1,11 @@
 package org.launchcode.NamerThing.Controllers;
 
 import org.launchcode.NamerThing.models.Person;
+import org.launchcode.NamerThing.models.PersonDTO;
+import org.launchcode.NamerThing.models.Team;
 import org.launchcode.NamerThing.repositories.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -54,7 +53,21 @@ public class NameController {
     @GetMapping("person")
     public Person testPerson(){
         Person mike = new Person("Mike", 23);
+        Team team = new Team("Winners");
+        mike.setTeam(team);
+        personRepository.save(mike);
         return mike;
+    }
+
+    @PostMapping("person")
+    public Person testPostingData(PersonDTO personDTO) {
+        Person newPerson = new Person(personDTO.getName(), personDTO.getAge());
+        System.out.println(personDTO.getAge());
+        Team team = new Team(personDTO.getTeamName());
+        newPerson.setTeam(team);
+
+        personRepository.save(newPerson);
+        return newPerson;
     }
 
 }
