@@ -3,7 +3,7 @@ package org.launchcode.NamerThing.models;
 public class PersonDTO {
     private String name;
     private int age;
-    private String teamName;
+    private int teamId;
 
     public String getName() {
         return name;
@@ -13,8 +13,8 @@ public class PersonDTO {
         return age;
     }
 
-    public String getTeamName() {
-        return teamName;
+    public int getTeamId() {
+        return teamId;
     }
 
     public void setName(String name) {
@@ -25,7 +25,7 @@ public class PersonDTO {
         this.age = age;
     }
 
-    public void setTeamName(String teamName) {
-        this.teamName = teamName;
+    public void setTeamId(int teamId) {
+        this.teamId = teamId;
     }
 }

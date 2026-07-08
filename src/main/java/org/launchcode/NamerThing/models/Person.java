@@ -2,6 +2,9 @@ package org.launchcode.NamerThing.models;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 public class Person {
 
@@ -14,6 +17,9 @@ public class Person {
 
     @ManyToOne(cascade = CascadeType.ALL)
     private Team team;
+
+    @ManyToMany
+    private List<Skill> skills = new ArrayList<>();
 
     Person(){}
 
@@ -36,6 +42,10 @@ public class Person {
 
     public void setTeam(Team team) {
         this.team = team;
+    }
+
+    public void setSkills(Skill skill) {
+        this.skills.add(skill);
     }
 
     public String toString(){
